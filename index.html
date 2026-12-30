@@ -6,29 +6,30 @@
 <title>OUDORA Perfumes | Online Fragrance Store</title>
 <meta name="description" content="Explore attars and body sprays from OUDORA Perfumes. Add your favourites to cart and order directly on WhatsApp.">
 <meta name="claude:search" content="A one-page website for OUDORA Perfumes, a shop selling attars, body sprays and fragrance gifts. It works like an online store: search, product cards with prices, a cart, and ordering through WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--ink:#292522;--card:#ffffff;--gold:#92734a;--line:#e9e4dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:inherit;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 Manrope,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.7 "DM Sans",system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:3}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--card);border-bottom:2px solid var(--gold);padding:.75rem}
 .wrap{max-width:60rem;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;letter-spacing:.025em}
-.item strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:1.35rem;line-height:1.15}
+.item strong{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.3rem;line-height:1.2;letter-spacing:-.015em}
 h1{color:var(--gold);letter-spacing:.1em;font-size:1.9rem}
 input,textarea{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
-button,.btn{font:600 .92rem Manrope,system-ui,sans-serif;letter-spacing:.025em;background:var(--gold);color:var(--bg);border:0;border-radius:4px;padding:.55rem .9rem;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button,.btn{font:600 .92rem "DM Sans",system-ui,sans-serif;letter-spacing:.025em;background:var(--gold);color:var(--bg);border:0;border-radius:7px;padding:.65rem .95rem;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 main,footer{padding:1rem .75rem;max-width:60rem;margin:auto}
-.banner{background:var(--card);border:1px solid var(--gold);border-radius:6px;padding:1.25rem;text-align:center;margin-bottom:1rem}
-h2{font-size:2rem;line-height:1.15;margin:.5rem 0}
+.banner{background:linear-gradient(145deg,#fffefa,#f8f4ec);border:1px solid var(--gold);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1rem}
+h2{font-size:2.15rem;line-height:1.15;margin:.5rem 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.6rem}
-.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.75rem;display:flex;flex-direction:column;gap:.35rem}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem;display:flex;flex-direction:column;gap:.45rem;box-shadow:0 3px 14px rgba(70,52,28,.035);transition:transform .2s ease,box-shadow .2s ease}
+.item:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(70,52,28,.09)}
 .pic{height:6rem;display:grid;place-items:center}
 .pic::before{content:"";width:2.8rem;height:4.2rem;border:2px solid var(--gold);border-radius:40% 40% 6px 6px;border-top-width:12px;background:linear-gradient(transparent 45%,var(--gold) 45%)}
-.price{font-size:1.12rem;font-weight:700;letter-spacing:-.02em}
+.price{font-family:"DM Sans",sans-serif;font-size:1.12rem;font-weight:700;letter-spacing:-.02em;color:var(--gold)}
 #cart{margin-top:2rem;background:var(--card);border-radius:6px;padding:1rem}
 .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
 textarea{margin:.75rem 0}
@@ -37,10 +38,19 @@ footer a,.banner a{color:var(--gold)}
 .price s{opacity:.6;font-size:1rem}
 .shot{height:9rem;object-fit:contain;max-width:100%}
 h1 img{display:block;background:#fff;border-radius:4px;width:auto;max-width:min(56vw,240px);height:auto;max-height:64px;object-fit:contain}
+/* Premium OUDORA typography and refined storefront details */
+.banner h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(2.15rem,6vw,3.1rem);letter-spacing:.015em}
+.banner p{font-family:"DM Sans",sans-serif;font-size:1.05rem;color:#514b43}
+.item .price s{color:#8b8175;font-weight:500}
+.item small{font-family:"DM Sans",sans-serif;color:#7c694e;font-weight:600;letter-spacing:.04em}
+#cart h2,.review-box h2{font-family:"Cormorant Garamond",Georgia,serif}
+input,textarea,.review-box select{font-family:"DM Sans",sans-serif}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.item strong{font-size:1.16rem}.banner{padding:1.2rem}.banner h2{font-size:2.35rem}}
 .item[hidden],[hidden]{display:none}
 
 .review-box{margin:2rem 0;padding:1.25rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(40,30,15,.06)}
-.review-box h2{margin-top:0}.review-box label{font-family:Manrope,system-ui,sans-serif}.review-box p{color:#6c6258;margin:.25rem 0 .8rem}.review-box label{display:block;font-weight:500;margin:.65rem 0 .25rem}.review-box select{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}.review-box textarea{min-height:100px}.review-box button{width:100%;margin-top:.5rem;padding:.8rem;border-radius:7px}.review-note{font-size:.85rem;color:#766d63;margin-top:.6rem}
+.review-box h2{margin-top:0}.review-box label{font-family:"DM Sans",system-ui,sans-serif}.review-box p{color:#6c6258;margin:.25rem 0 .8rem}.review-box label{display:block;font-weight:500;margin:.65rem 0 .25rem}.review-box select{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}.review-box textarea{min-height:100px}.review-box button{width:100%;margin-top:.5rem;padding:.8rem;border-radius:7px}.review-note{font-size:.85rem;color:#766d63;margin-top:.6rem}
 </style>
 </head>
 <body>
