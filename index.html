@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OUDORA Perfumes</title>
+<title>OUDORA Perfumes | Online Fragrance Store</title>
+<meta name="description" content="Explore attars and body sprays from OUDORA Perfumes. Add your favourites to cart and order directly on WhatsApp.">
 <meta name="claude:search" content="A one-page website for OUDORA Perfumes, a shop selling attars, body sprays and fragrance gifts. It works like an online store: search, product cards with prices, a cart, and ordering through WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3eee4;--ink:#2a1a14;--card:#fffdf8;--gold:#8a641c;--line:#e2d5bc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d100d;--ink:#f3e9d8;--card:#2a1813;--gold:#d5ae62;--line:#4d3425;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1d100d;--ink:#f3e9d8;--card:#2a1813;--gold:#d5ae62;--line:#4d3425;color-scheme:dark}
+:root{--bg:#ffffff;--ink:#292522;--card:#ffffff;--gold:#92734a;--line:#e9e4dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:inherit;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 Jost,system-ui,sans-serif}
@@ -17,7 +16,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--card);border-bottom:2px solid var(--gold);padding:.75rem}
 .wrap{max-width:60rem;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
-h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.04em}
+.item strong{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.2rem}
 h1{color:var(--gold);letter-spacing:.1em;font-size:1.9rem}
 input,textarea{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 button,.btn{font:500 .95rem Jost,system-ui,sans-serif;background:var(--gold);color:var(--bg);border:0;border-radius:4px;padding:.55rem .9rem;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
@@ -36,8 +36,11 @@ footer{text-align:center}
 footer a,.banner a{color:var(--gold)}
 .price s{opacity:.6;font-size:1rem}
 .shot{height:9rem;object-fit:contain;max-width:100%}
-h1 img{display:block;background:#f8f4ec;border-radius:4px;width:auto}
+h1 img{display:block;background:#fff;border-radius:4px;width:auto;max-width:min(56vw,240px);height:auto;max-height:64px;object-fit:contain}
 .item[hidden],[hidden]{display:none}
+
+.review-box{margin:2rem 0;padding:1.25rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(40,30,15,.06)}
+.review-box h2{margin-top:0}.review-box p{color:#6c6258;margin:.25rem 0 .8rem}.review-box label{display:block;font-weight:500;margin:.65rem 0 .25rem}.review-box select{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}.review-box textarea{min-height:100px}.review-box button{width:100%;margin-top:.5rem;padding:.8rem;border-radius:7px}.review-note{font-size:.85rem;color:#766d63;margin-top:.6rem}
 </style>
 </head>
 <body>
@@ -55,6 +58,24 @@ h1 img{display:block;background:#f8f4ec;border-radius:4px;width:auto}
 <div id="cart"><h2>Your cart</h2><div id="lines"></div><p class="price">Total: ₹<span id="total">0</span></p>
 <textarea id="addr" rows="3" placeholder="Name, delivery address, gift note (if any)" aria-label="Order details"></textarea>
 <a class="btn" id="order" href="https://wa.me/918281900205">Place order on WhatsApp</a></div>
+<section class="review-box" id="reviews">
+<h2>Share Your Experience</h2>
+<p>Your feedback helps OUDORA serve you better.</p>
+<form id="reviewForm">
+<label for="reviewName">Your name</label>
+<input id="reviewName" name="name" autocomplete="name" placeholder="Enter your name" required>
+<label for="reviewProduct">Product purchased</label>
+<input id="reviewProduct" name="product" placeholder="e.g. White Musk" required>
+<label for="reviewRating">Your rating</label>
+<select id="reviewRating" name="rating" required>
+<option value="">Select rating</option><option value="5">★★★★★ – Excellent</option><option value="4">★★★★☆ – Very good</option><option value="3">★★★☆☆ – Good</option><option value="2">★★☆☆☆ – Fair</option><option value="1">★☆☆☆☆ – Poor</option>
+</select>
+<label for="reviewText">Your review</label>
+<textarea id="reviewText" name="review" placeholder="Write your experience here..." required></textarea>
+<button type="submit">Send review on WhatsApp</button>
+</form>
+<p class="review-note">Your review will be sent directly to OUDORA Perfumes on WhatsApp. It will not appear publicly on the website automatically.</p>
+</section>
 </main>
 <footer><p>OUDORA Perfumes<br>WhatsApp: <a href="https://wa.me/918281900205">+91 82819 00205</a><br>Instagram: <a href="https://www.instagram.com/oudora._perfumes/">oudora._perfumes</a><br>Facebook: OUDORA PERFUMES</p></footer>
 <script>
@@ -77,6 +98,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-i]")
 $("addr").addEventListener("input",draw);
 $("q").addEventListener("input",e=>{const v=e.target.value.trim().toLowerCase();let shown=0;document.querySelectorAll(".item").forEach(c=>{c.hidden=!c.dataset.n.includes(v);if(!c.hidden)shown++});$("none").hidden=shown>0});
 draw();
+
+$("reviewForm").addEventListener("submit",e=>{
+e.preventDefault();
+const name=$("reviewName").value.trim(),product=$("reviewProduct").value.trim(),rating=$("reviewRating").value,review=$("reviewText").value.trim();
+if(!name||!product||!rating||!review)return;
+const message=`Hello OUDORA Perfumes! I would like to share my review.\nName: ${name}\nProduct: ${product}\nRating: ${rating}/5\nReview: ${review}`;
+window.open("https://wa.me/918281900205?text="+encodeURIComponent(message),"_blank","noopener");
+});
 </script>
 </body>
 </html>
