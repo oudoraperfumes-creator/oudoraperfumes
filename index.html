@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OUDORA Perfumes | Online Fragrance Store</title>
 <meta name="description" content="Explore attars and body sprays from OUDORA Perfumes. Add your favourites to cart and order directly on WhatsApp.">
@@ -51,15 +52,70 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 .review-box{margin:2rem 0;padding:1.25rem;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(40,30,15,.06)}
 .review-box h2{margin-top:0}.review-box label{font-family:"DM Sans",system-ui,sans-serif}.review-box p{color:#6c6258;margin:.25rem 0 .8rem}.review-box label{display:block;font-weight:500;margin:.65rem 0 .25rem}.review-box select{width:100%;font:inherit;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}.review-box textarea{min-height:100px}.review-box button{width:100%;margin-top:.5rem;padding:.8rem;border-radius:7px}.review-note{font-size:.85rem;color:#766d63;margin-top:.6rem}
+
+
+/* OUDORA marketplace-inspired storefront — original brand styling */
+:root{--bg:#f6f5f2;--ink:#26231f;--card:#fff;--gold:#8b6b43;--line:#e8e3da;--muted:#756d63}
+body{background:#f6f5f2;color:var(--ink);font-size:15px;line-height:1.55}
+header{background:#fff;box-shadow:0 3px 16px rgba(35,28,18,.07);border-bottom:1px solid #e8e1d6;padding:12px 16px 0}
+header .wrap{max-width:1180px}
+.top{margin-bottom:12px;gap:14px}
+h1 img{max-width:190px;max-height:58px}
+.top .btn{min-width:104px;padding:11px 17px;border-radius:7px;background:#8b6b43;font-size:14px;box-shadow:0 2px 5px #00000012}
+#q{height:48px;border:1px solid #d8d2c8;border-radius:7px;padding:0 16px;background:#fbfaf8;font-size:15px;box-shadow:inset 0 1px 2px #00000008}
+#q:focus{outline:2px solid #b99a70;outline-offset:1px;background:#fff}
+.category-nav{display:flex;gap:25px;overflow-x:auto;white-space:nowrap;padding:12px 2px 13px;scrollbar-width:none}
+.category-nav::-webkit-scrollbar{display:none}
+.category-nav a{color:#4c4439;text-decoration:none;font-size:13px;font-weight:600}
+.category-nav a:hover{color:#98774c}
+main,footer{max-width:1180px;padding:22px 16px;margin:auto}
+.announcement{background:#eee8de;color:#65543e;border-radius:6px;padding:9px 14px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+.announcement span{padding:0 8px;color:#a48a65}
+.banner{position:relative;overflow:hidden;text-align:left;margin-bottom:18px;padding:clamp(26px,5vw,56px);border:1px solid #e4d9c8;border-radius:12px;background:linear-gradient(110deg,#fffefa 0%,#f7f0e6 58%,#eee2d1 100%);box-shadow:0 5px 20px #47351d0a}
+.banner:after{content:'OUDORA';position:absolute;right:3%;bottom:-35px;font:700 clamp(65px,13vw,150px)/1 'Cormorant Garamond',serif;color:#8b6b43;opacity:.055;pointer-events:none}
+.banner .eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;color:#8b6b43;margin-bottom:10px}
+.banner h2{font-size:clamp(38px,6vw,64px);line-height:.98;max-width:650px;margin:0 0 15px;color:#29231d}
+.banner p{font-size:15px;max-width:510px;color:#6b6257;line-height:1.75}
+.shop-now{display:inline-flex;gap:22px;align-items:center;margin-top:20px;padding:12px 18px;border-radius:6px;background:#8b6b43;color:white!important;text-decoration:none;font-size:13px;font-weight:700}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.benefits>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 16px;display:flex;flex-direction:column;gap:2px}
+.benefits b{font-size:12px;color:#443a2e}.benefits small{font-size:11px;color:#82796e}
+main>h2{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1.1;margin:25px 0 14px;letter-spacing:.01em;color:#2d2822}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.item{position:relative;min-width:0;padding:14px;background:#fff;border:1px solid #e9e5df;border-radius:9px;gap:9px;box-shadow:0 2px 8px #2b21100a}
+.item:hover{transform:translateY(-2px);box-shadow:0 8px 20px #2b211012;border-color:#d8c9b4}
+.item strong{font-size:18px;line-height:1.25;min-height:45px;color:#29231d}
+.pic{height:145px;border-radius:6px;background:linear-gradient(145deg,#fbfaf7,#f1ece4);overflow:hidden}
+.pic::before{width:48px;height:88px;border:2px solid #9a7a50;border-radius:13px 13px 9px 9px;border-top:13px solid #9a7a50;background:linear-gradient(transparent 45%,#c7a77b 45%);box-shadow:0 8px 14px #3b2c1718}
+.shot{height:145px;width:100%;object-fit:contain;background:#fbfaf7;border-radius:6px}
+.price{font-size:19px;color:#30271d}.price s{font-size:13px;color:#8c8378;margin-right:4px}
+.item small{align-self:flex-start;background:#f5eee4;color:#85643c;padding:3px 7px;border-radius:3px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.item button{width:100%;margin-top:auto;border-radius:5px;background:#8b6b43;color:#fff;padding:11px 10px;font-size:13px}
+.item button:hover,.shop-now:hover{background:#6f5231}
+#cart{margin:30px 0 0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:20px;box-shadow:0 3px 12px #2b211008}
+#cart h2{font-size:32px;margin:0 0 12px}
+#cart .row{padding:9px 0;border-color:#eee9e1}
+#cart .row button{padding:5px 11px;margin:0 2px}
+#cart .price{margin:12px 0}
+#addr{min-height:85px;border-radius:6px;background:#fbfaf8}
+#order{border-radius:5px;padding:12px 18px;background:#16834b;font-weight:700}
+.review-box{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 3px 12px #2b211008}
+footer{font-size:13px;color:#756d63;line-height:2}
+footer a{color:#8b6b43}
+@media(max-width:760px){main,footer{padding:16px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{padding:11px}.pic,.shot{height:120px}.item strong{font-size:16px;min-height:40px}.banner{padding:27px 20px}.banner h2{font-size:40px}.benefits{gap:7px}.benefits>div{padding:10px 8px}.benefits b{font-size:10px}.benefits small{font-size:9px}.category-nav{gap:20px}.top{margin-bottom:10px}}
+@media(max-width:380px){.banner h2{font-size:34px}.item strong{font-size:15px}.pic,.shot{height:105px}.benefits{grid-template-columns:1fr}.benefits>div{padding:9px 12px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="top"><h1><img src="data:image/jpeg;base64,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" alt="OUDORA Perfumes" height="64"></h1><a class="btn" href="#cart">Cart (<span id="count">0</span>)</a></div>
-<input id="q" type="search" placeholder="Search perfumes" aria-label="Search perfumes">
+<input id="q" type="search" placeholder="Search attars, perfumes and body sprays" aria-label="Search perfumes">
+<nav class="category-nav" aria-label="Shop categories"><a href="#grid">Attars</a><a href="#sprays">Body sprays</a><a href="#reviews">Customer reviews</a><a href="#cart">My cart</a></nav>
 </div></header>
 <main>
-<div class="banner"><h2>Attars, body sprays and gifts</h2><p>Pick your fragrance and order on WhatsApp.</p></div>
+<div class="announcement">Discover your signature scent <span>•</span> Shop OUDORA online</div>
+<div class="banner"><div class="eyebrow">THE OUDORA COLLECTION</div><h2>Find the fragrance<br>that feels like you.</h2><p>Explore beautiful attars and body sprays. Choose your favourites and order securely through WhatsApp.</p><a class="shop-now" href="#grid">Explore fragrances <span>→</span></a></div>
+<div class="benefits"><div><b>Curated fragrances</b><small>Thoughtfully selected scents</small></div><div><b>Easy ordering</b><small>Order directly on WhatsApp</small></div><div><b>Personal service</b><small>We’re here to help</small></div></div>
 <h2>Attars (3 ml)</h2>
 <div class="grid" id="grid"></div>
 <h2>Body sprays</h2>
