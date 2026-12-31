@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f4f0">
 <meta name="description" content="Discover premium pocket sprays from OUDORA PERFUMES.">
-<title>OUDORA PERFUMES | Online Fragrance Store</title>
+<title>OUDORA PERFUMES | Pocket Sprays & Attars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +62,7 @@ footer a{color:var(--brand)}
  </div>
 </header>
 <nav>
- <a href="#shop">SHOP</a><a href="#cart">YOUR CART</a><a href="#reviews">REVIEWS</a>
+ <a href="#shop">POCKET SPRAYS</a><a href="#attar-shop">ATTARS</a><a href="#cart">CART</a><a href="#reviews">REVIEWS</a>
 </nav>
 <main>
  <section class="hero">
@@ -76,6 +76,12 @@ footer a{color:var(--brand)}
   <h2>Pocket Spray Collection</h2>
   <p class="section-sub">Find the fragrance that feels like you.</p>
   <div class="grid" id="products"></div>
+ </section>
+
+ <section id="attar-shop">
+  <h2>Attar Collection</h2>
+  <p class="section-sub">Explore our signature attar fragrances.</p>
+  <div class="grid" id="attars"></div>
  </section>
 
  <section class="panel" id="cart">
@@ -126,6 +132,14 @@ const products = [
  {name:"Aqua Aura",price:null,image:""}
 ];
 
+const attars = [
+ {name:"Sabaya",price:null,image:""},
+ {name:"Rasheeqa",price:null,image:""},
+ {name:"Noora",price:null,image:""},
+ {name:"Musk Rijali",price:null,image:""},
+ {name:"Aseel",price:null,image:""}
+];
+
 const WHATSAPP_NUMBER = "918891524026";
 let cart = [];
 
@@ -156,6 +170,43 @@ function renderProducts(){
  });
 }
 
+function renderAttars(){
+ const host=document.getElementById("attars");
+ host.innerHTML="";
+ attars.forEach((p,index)=>{
+  const card=document.createElement("article");
+  card.className="product";
+  const img=document.createElement("img");
+  img.alt=p.name+" attar";
+  img.src=p.image || "https://placehold.co/500x500/f2ece9/713747?text=OUDORA+ATTAR";
+  const title=document.createElement("h3");
+  title.textContent=p.name;
+  const desc=document.createElement("p");
+  desc.textContent="Premium Attar";
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=p.price===null ? "Price on request" : money(p.price);
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.textContent="ADD TO CART";
+  btn.addEventListener("click",()=>addAttarToCart(index));
+  card.append(img,title,desc,price,btn);
+  host.appendChild(card);
+ });
+}
+
+function addAttarToCart(index){
+ const productIndex=products.length+index;
+ const found=cart.find(item=>item.index===productIndex);
+ if(found)found.qty++;
+ else cart.push({index:productIndex,qty:1});
+ renderCart();
+}
+
+function getProduct(index){
+ return index<products.length ? products[index] : attars[index-products.length];
+}
+
 function addToCart(index){
  const found=cart.find(item=>item.index===index);
  if(found) found.qty++;
@@ -183,7 +234,7 @@ function renderCart(){
  host.innerHTML="";
  let hasUnknown=false,total=0;
  cart.forEach(item=>{
-  const p=products[item.index];
+  const p=getProduct(item.index);
   if(p.price===null)hasUnknown=true;else total+=p.price*item.qty;
   const row=document.createElement("div");
   row.className="cart-row";
@@ -216,7 +267,7 @@ function orderWhatsApp(){
  if(!name||!phone||!address){alert("Please enter your name, phone number and delivery address.");return;}
  let lines=["Hello OUDORA PERFUMES! I would like to place an order.","","Name: "+name,"Phone: "+phone,"Address: "+address,"","Order:"];
  cart.forEach(item=>{
-  const p=products[item.index];
+  const p=getProduct(item.index);
   lines.push("- "+p.name+" x "+item.qty+" ("+(p.price===null?"price to confirm":money(p.price*item.qty))+")");
  });
  lines.push("","Please confirm the final price and delivery charges.");
@@ -234,6 +285,7 @@ function sendReview(){
 }
 
 renderProducts();
+renderAttars();
 renderCart();
 </script>
 </body>
