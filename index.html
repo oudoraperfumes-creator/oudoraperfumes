@@ -5,203 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OUDORA Perfumes | Online Fragrance Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f4f0;
-      --ink: #292326;
-      --card: #fffdfa;
-      --gold: #713747;
-      --line: #e8dfdc;
-      --muted: #81767a;
+      --bg: #f7f4f0; --ink: #292326; --card: #fffdfa;
+      --gold: #713747; --line: #e8dfdc; --muted: #81767a;
       --font-display: "Cormorant Garamond", Georgia, serif;
       --font-product: "Playfair Display", Georgia, serif;
       --font-body: "DM Sans", Arial, sans-serif;
       color-scheme: light;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 15px/1.55 var(--font-body);
-      padding-bottom: 82px;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 3px 16px rgba(35,28,18,.07);
-      padding: 12px 16px 0;
-    }
+    body { background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-body); padding-bottom: 82px; }
+    header { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); box-shadow: 0 3px 16px rgba(35,28,18,.07); padding: 12px 16px 0; }
     header .wrap { max-width: 1180px; margin: auto; }
     .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 14px; }
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      color: var(--gold);
-      font-size: clamp(1.8rem, 5vw, 2.65rem);
-      letter-spacing: .13em;
-      line-height: 1.05;
-    }
-    button, .btn {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: .015em;
-      background: var(--gold);
-      color: var(--card);
-      border: 0;
-      border-radius: 7px;
-      padding: 11px 17px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      text-align: center;
-      transition: all .2s ease;
-    }
+    h1 { font-family: var(--font-display); font-weight: 700; color: var(--gold); font-size: clamp(1.8rem, 5vw, 2.65rem); letter-spacing: .13em; line-height: 1.05; }
+    button, .btn { font-family: var(--font-body); font-weight: 600; font-size: 14px; letter-spacing: .015em; background: var(--gold); color: var(--card); border: 0; border-radius: 7px; padding: 11px 17px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; transition: all .2s ease; }
     button:hover, .btn:hover { background: #552735; }
-    input, textarea, select {
-      width: 100%;
-      font: inherit;
-      padding: .65rem;
-      border: 1px solid #e3d9d8;
-      border-radius: 6px;
-      background: #fcfaf8;
-      color: var(--ink);
-    }
+    input, textarea, select { width: 100%; font: inherit; padding: .65rem; border: 1px solid #e3d9d8; border-radius: 6px; background: #fcfaf8; color: var(--ink); }
     #q { height: 46px; padding: 0 16px; margin-bottom: 10px; }
     #q:focus { outline: 2px solid #b99a70; outline-offset: 1px; background: #fff; }
-
-    .category-nav {
-      display: flex; gap: 25px; overflow-x: auto; white-space: nowrap;
-      padding: 8px 2px 13px; scrollbar-width: none;
-    }
+    .category-nav { display: flex; gap: 25px; overflow-x: auto; white-space: nowrap; padding: 8px 2px 13px; scrollbar-width: none; }
     .category-nav::-webkit-scrollbar { display: none; }
     .category-nav a { color: #51464a; text-decoration: none; font-size: 13px; font-weight: 600; }
     .category-nav a:hover { color: var(--gold); }
-
     main, footer { max-width: 1180px; padding: 22px 16px; margin: auto; }
-
-    .announcement {
-      background: #eee5e5; color: var(--gold); border-radius: 6px; padding: 9px 14px;
-      text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em;
-      text-transform: uppercase; margin: 0 0 16px;
-    }
+    .announcement { background: #eee5e5; color: var(--gold); border-radius: 6px; padding: 9px 14px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 16px; }
     .announcement span { padding: 0 8px; color: #9b7b83; }
-
-    .banner {
-      position: relative; overflow: hidden; text-align: left; margin-bottom: 18px;
-      padding: clamp(26px,5vw,56px); border: 1px solid #e5d7d9; border-radius: 12px;
-      background: linear-gradient(120deg,#fffdfa 0%,#f2e9e7 58%,#e9dadd 100%);
-      box-shadow: 0 5px 20px #47351d0a;
-    }
-    .banner:after {
-      content: 'OUDORA'; position: absolute; right: 3%; bottom: -25px;
-      font: 700 clamp(65px,13vw,150px)/1 var(--font-display);
-      color: var(--gold); opacity: .055; pointer-events: none;
-    }
+    .banner { position: relative; overflow: hidden; text-align: left; margin-bottom: 18px; padding: clamp(26px,5vw,56px); border: 1px solid #e5d7d9; border-radius: 12px; background: linear-gradient(120deg,#fffdfa 0%,#f2e9e7 58%,#e9dadd 100%); box-shadow: 0 5px 20px #47351d0a; }
+    .banner:after { content: 'OUDORA'; position: absolute; right: 3%; bottom: -25px; font: 700 clamp(65px,13vw,150px)/1 var(--font-display); color: var(--gold); opacity: .055; pointer-events: none; }
     .banner .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--gold); margin-bottom: 10px; }
-    .banner h2 {
-      font-family: var(--font-display); font-size: clamp(36px,6vw,60px);
-      line-height: 1; max-width: 650px; margin: 0 0 14px; color: var(--ink);
-    }
+    .banner h2 { font-family: var(--font-display); font-size: clamp(36px,6vw,60px); line-height: 1; max-width: 650px; margin: 0 0 14px; color: var(--ink); }
     .banner p { font-size: 15px; max-width: 510px; color: #71666a; line-height: 1.7; }
     .shop-now { margin-top: 18px; padding: 12px 20px; border-radius: 6px; font-size: 13px; }
-
     .benefits { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 0 0 28px; }
-    .benefits > div {
-      background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-      padding: 13px 16px; display: flex; flex-direction: column; gap: 2px;
-    }
+    .benefits > div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 13px 16px; display: flex; flex-direction: column; gap: 2px; }
     .benefits b { font-size: 12px; color: #392d32; }
     .benefits small { font-size: 11px; color: var(--muted); }
-
-    main > h2 {
-      font-family: var(--font-display); font-size: 34px; line-height: 1.1;
-      margin: 25px 0 14px; color: var(--ink);
-    }
-
+    main > h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.1; margin: 25px 0 14px; color: var(--ink); }
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
-    .item {
-      position: relative; min-width: 0; padding: 14px; background: var(--card);
-      border: 1px solid var(--line); border-radius: 9px; display: flex;
-      flex-direction: column; gap: 9px; box-shadow: 0 2px 8px #2b21100a;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
+    .item { position: relative; min-width: 0; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 9px; display: flex; flex-direction: column; gap: 9px; box-shadow: 0 2px 8px #2b21100a; transition: transform .2s ease, box-shadow .2s ease; }
     .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #2b211012; border-color: #c9aeb5; }
     .item[hidden] { display: none; }
-
-    /* ബോട്ടിലും താഴത്തെ പേരും ഒരുമിച്ച് കാണിക്കാൻ */
-    .bottle-crop {
-      width: 100%;
-      height: 220px;
-      border-radius: 6px;
-      background-color: #f3ece8;
-      background-image: url('203555.jpg');
-      background-repeat: no-repeat;
-      background-size: 360% auto;
-      border: 1px solid #ede4e0;
-    }
-    .b-zayraq   { background-position: 16% 68%; }
-    .b-noir     { background-position: 27% 75%; }
-    .b-ocian    { background-position: 40% 68%; }
-    .b-golden   { background-position: 50% 80%; }
-    .b-breeze   { background-position: 61% 68%; }
-    .b-blush    { background-position: 73.5% 75%; }
-    .b-aura     { background-position: 86.5% 68%; }
-
-    .item small {
-      align-self: flex-start; background: #f1e7e9; color: var(--gold);
-      padding: 3px 7px; border-radius: 3px; font-size: 10px; font-weight: 600;
-      letter-spacing: .06em; text-transform: uppercase;
-    }
-    .item strong {
-      font-family: var(--font-product); font-weight: 600; font-size: 18px;
-      line-height: 1.25; min-height: 44px; color: var(--ink);
-    }
-    .price {
-      font-family: var(--font-body); font-size: 20px; font-weight: 700;
-      color: var(--gold); font-variant-numeric: tabular-nums;
-    }
+    /* Separate, clean product photo for each perfume */
+    .product-photo { width: 100%; height: 230px; display: block; object-fit: contain; object-position: center; background: #fff; border: 1px solid #ede4e0; border-radius: 6px; padding: 5px; }
+    .item small { align-self: flex-start; background: #f1e7e9; color: var(--gold); padding: 3px 7px; border-radius: 3px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .item strong { font-family: var(--font-product); font-weight: 600; font-size: 18px; line-height: 1.25; min-height: 44px; color: var(--ink); }
+    .price { font-family: var(--font-body); font-size: 20px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
     .price s { font-size: 14px; color: #8c8378; font-weight: 500; margin-right: 6px; }
     .item button { width: 100%; margin-top: auto; border-radius: 5px; padding: 11px 10px; font-size: 13px; }
-
-    #cart, .review-box {
-      margin: 30px 0 0; background: var(--card); border: 1px solid var(--line);
-      border-radius: 9px; padding: 20px; box-shadow: 0 3px 12px #2b211008;
-    }
+    #cart, .review-box { margin: 30px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 20px; box-shadow: 0 3px 12px #2b211008; }
     #cart h2, .review-box h2 { font-family: var(--font-display); font-size: 32px; margin: 0 0 12px; }
-    .row {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: .5rem; padding: 9px 0; border-bottom: 1px solid #eee9e1;
-    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 9px 0; border-bottom: 1px solid #eee9e1; }
     .row button { padding: 5px 11px; margin: 0 2px; border-radius: 5px; }
     #addr { min-height: 85px; margin: 12px 0; }
     #order { background: #16834b; font-weight: 700; width: 100%; padding: 13px 18px; }
     #order:hover { background: #126b3d; }
-
     footer { text-align: center; font-size: 13px; color: var(--muted); line-height: 2; }
     footer a { color: var(--gold); text-decoration: none; }
-
-    .gpay-sticky {
-      position: fixed; z-index: 9999; left: 0; right: 0; bottom: 0;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      background: var(--card); box-shadow: 0 -4px 20px rgba(0,0,0,.12);
-      border-top: 1px solid var(--line);
-    }
-    .gpay-sticky .gpay-btn {
-      display: block; max-width: 760px; width: 100%; margin: 0 auto;
-      padding: 13px 18px; background: #1769e0; color: #fff; font-size: 15px;
-    }
-
+    .gpay-sticky { position: fixed; z-index: 9999; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card); box-shadow: 0 -4px 20px rgba(0,0,0,.12); border-top: 1px solid var(--line); }
+    .gpay-sticky .gpay-btn { display: block; max-width: 760px; width: 100%; margin: 0 auto; padding: 13px 18px; background: #1769e0; color: #fff; font-size: 15px; }
     @media(max-width:760px) {
       .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
       .item { padding: 11px; }
-      .bottle-crop { height: 185px; background-size: 390% auto; }
+      .product-photo { height: 185px; }
       .item strong { font-size: 16px; min-height: 40px; }
       .banner { padding: 27px 20px; }
       .benefits { gap: 7px; }
@@ -209,10 +78,10 @@
       .benefits b { font-size: 10px; }
       .benefits small { font-size: 9px; }
     }
+    @media(max-width:360px) { .product-photo { height: 155px; } .item { padding: 8px; } }
   </style>
 </head>
 <body>
-
 <header>
   <div class="wrap">
     <div class="top">
@@ -221,93 +90,61 @@
     </div>
     <input type="search" id="q" placeholder="Search perfumes (e.g. Zayraq, Noir Bloom, Aqua)..." />
     <nav class="category-nav">
-      <a href="#collection">All Perfumes</a>
-      <a href="#collection">Best Sellers</a>
-      <a href="#cart">My Cart</a>
-      <a href="#reviews">Reviews</a>
+      <a href="#collection">All Perfumes</a><a href="#collection">Best Sellers</a><a href="#cart">My Cart</a><a href="#reviews">Reviews</a>
     </nav>
   </div>
 </header>
-
 <main>
-  <div class="announcement">
-    Special Offer <span>•</span> Any Perfume Just ₹99 <span>•</span> Was ₹150
-  </div>
-
+  <div class="announcement">Special Offer <span>•</span> Any Perfume Just ₹99 <span>•</span> Was ₹150</div>
   <section class="banner">
     <div class="eyebrow">OUDORA SIGNATURE COLLECTION</div>
     <h2>Luxury Scents.<br>Unbelievable Price.</h2>
     <p>Discover long-lasting, premium fragrances crafted to leave a lasting impression. Grab your favorite scent today at our exclusive offer price of <b>₹99</b>.</p>
     <a href="#collection" class="btn shop-now">Shop Collection</a>
   </section>
-
   <section class="benefits">
     <div><b>Long Lasting</b><small>All-day freshness</small></div>
     <div><b>Offer Price ₹99</b><small>Flat discount from ₹150</small></div>
     <div><b>WhatsApp Order</b><small>+91 828 190 0205</small></div>
   </section>
-
   <h2 id="collection">Our Fragrances</h2>
   <div class="grid" id="product-grid">
-
     <div class="item" data-name="Zayraq">
-      <div class="bottle-crop b-zayraq" aria-label="Zayraq Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Zayraq</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+      <img class="product-photo" src="images/zayraq.jpg" alt="Zayraq perfume bottle">
+      <small>Offer ₹99</small><strong>Zayraq</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Zayraq', 99)">Add to Cart</button>
     </div>
-
-    <div class="item" data-name="Noir bloom">
-      <div class="bottle-crop b-noir" aria-label="Noir Bloom Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Noir Bloom</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+    <div class="item" data-name="Noir Bloom">
+      <img class="product-photo" src="images/noir-bloom.jpg" alt="Noir Bloom perfume bottle">
+      <small>Offer ₹99</small><strong>Noir Bloom</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Noir Bloom', 99)">Add to Cart</button>
     </div>
-
-    <div class="item" data-name="Ocian noir">
-      <div class="bottle-crop b-ocian" aria-label="Ocian Noir Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Ocian Noir</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+    <div class="item" data-name="Ocian Noir">
+      <img class="product-photo" src="images/ocian-noir.jpg" alt="Ocian Noir perfume bottle">
+      <small>Offer ₹99</small><strong>Ocian Noir</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Ocian Noir', 99)">Add to Cart</button>
     </div>
-
-    <div class="item" data-name="Golden zest">
-      <div class="bottle-crop b-golden" aria-label="Golden Zest Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Golden Zest</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+    <div class="item" data-name="Golden Zest">
+      <img class="product-photo" src="images/golden-zest.jpg" alt="Golden Zest perfume bottle">
+      <small>Offer ₹99</small><strong>Golden Zest</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Golden Zest', 99)">Add to Cart</button>
     </div>
-
     <div class="item" data-name="Aqua Breeze">
-      <div class="bottle-crop b-breeze" aria-label="Aqua Breeze Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Aqua Breeze</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+      <img class="product-photo" src="images/aqua-breeze.jpg" alt="Aqua Breeze perfume bottle">
+      <small>Offer ₹99</small><strong>Aqua Breeze</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Aqua Breeze', 99)">Add to Cart</button>
     </div>
-
-    <div class="item" data-name="Blush bloom">
-      <div class="bottle-crop b-blush" aria-label="Blush Bloom Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Blush Bloom</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+    <div class="item" data-name="Blush Bloom">
+      <img class="product-photo" src="images/blush-bloom.jpg" alt="Blush Bloom perfume bottle">
+      <small>Offer ₹99</small><strong>Blush Bloom</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Blush Bloom', 99)">Add to Cart</button>
     </div>
-
-    <div class="item" data-name="Aqua aura">
-      <div class="bottle-crop b-aura" aria-label="Aqua Aura Perfume"></div>
-      <small>Offer ₹99</small>
-      <strong>Aqua Aura</strong>
-      <div class="price"><s>₹150</s>₹99</div>
+    <div class="item" data-name="Aqua Aura">
+      <img class="product-photo" src="images/aqua-aura.jpg" alt="Aqua Aura perfume bottle">
+      <small>Offer ₹99</small><strong>Aqua Aura</strong><div class="price"><s>₹150</s>₹99</div>
       <button onclick="addToCart('Aqua Aura', 99)">Add to Cart</button>
     </div>
-
   </div>
-
   <section id="cart">
     <h2>Your Cart</h2>
     <div id="cart-items">Your cart is empty. Add a perfume above!</div>
@@ -315,103 +152,78 @@
     <textarea id="addr" placeholder="Enter your Name, Full Delivery Address & Phone Number..."></textarea>
     <button id="order" onclick="placeOrder()">Order via WhatsApp (+91 828 190 0205)</button>
   </section>
-
   <section class="review-box" id="reviews">
-    <h2>Customer Review</h2>
-    <p>Tried our perfumes? Share your feedback below.</p>
+    <h2>Customer Review</h2><p>Tried our perfumes? Share your feedback below.</p>
     <label for="rev-product">Select Perfume</label>
     <select id="rev-product">
-      <option>Zayraq</option>
-      <option>Noir Bloom</option>
-      <option>Ocian Noir</option>
-      <option>Golden Zest</option>
-      <option>Aqua Breeze</option>
-      <option>Blush Bloom</option>
-      <option>Aqua Aura</option>
+      <option>Zayraq</option><option>Noir Bloom</option><option>Ocian Noir</option><option>Golden Zest</option><option>Aqua Breeze</option><option>Blush Bloom</option><option>Aqua Aura</option>
     </select>
     <label for="rev-text">Your Review</label>
     <textarea id="rev-text" placeholder="Write your experience..."></textarea>
-    <button onclick="alert('Thank you for your review!')">Submit Review</button>
+    <button onclick="submitReview()">Submit Review</button>
+    <p id="review-message" aria-live="polite"></p>
   </section>
 </main>
-
 <footer>
   <p>© 2026 OUDORA Perfumes | WhatsApp: <a href="https://wa.me/918281900205">+91 828 190 0205</a></p>
 </footer>
-
 <div class="gpay-sticky">
-  <button class="gpay-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-    Go to Cart • Total ₹<span id="sticky-total">0</span>
-  </button>
+  <button class="gpay-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Go to Cart • Total ₹<span id="sticky-total">0</span></button>
 </div>
-
 <script>
   const WHATSAPP_NUMBER = "918281900205";
-  let cart = {};
+  const cart = {};
 
   function addToCart(name, price) {
     if (cart[name]) cart[name].qty++;
-    else cart[name] = { price: price, qty: 1 };
+    else cart[name] = { price, qty: 1 };
     renderCart();
   }
-
   function updateQty(name, change) {
     if (!cart[name]) return;
     cart[name].qty += change;
     if (cart[name].qty <= 0) delete cart[name];
     renderCart();
   }
-
   function renderCart() {
     const container = document.getElementById("cart-items");
     let html = "", total = 0, count = 0;
-
-    for (const name in cart) {
-      const item = cart[name];
+    for (const [name, item] of Object.entries(cart)) {
       const sub = item.price * item.qty;
-      total += sub;
-      count += item.qty;
-      html += `
-        <div class="row">
-          <div><b>${name}</b> (₹${item.price})</div>
-          <div>
-            <button onclick="updateQty('${name}', -1)">-</button>
-            <span>${item.qty}</span>
-            <button onclick="updateQty('${name}', 1)">+</button>
-            <b style="margin-left:8px;">₹${sub}</b>
-          </div>
-        </div>
-      `;
+      total += sub; count += item.qty;
+      html += `<div class="row"><div><b>${name}</b> (₹${item.price})</div><div><button onclick="updateQty('${name}', -1)" aria-label="Remove one ${name}">−</button><span>${item.qty}</span><button onclick="updateQty('${name}', 1)" aria-label="Add one ${name}">+</button><b style="margin-left:8px;">₹${sub}</b></div></div>`;
     }
-
     container.innerHTML = html || "Your cart is empty. Add a perfume above!";
     document.getElementById("cart-total").textContent = total;
     document.getElementById("sticky-total").textContent = total;
     document.getElementById("cart-count").textContent = count;
   }
-
   function placeOrder() {
     const addr = document.getElementById("addr").value.trim();
     if (Object.keys(cart).length === 0) return alert("Please add at least one perfume to your cart.");
     if (!addr) return alert("Please enter your delivery address.");
-
-    let msg = "Hello OUDORA Perfumes! I would like to order:\n\n", total = 0;
-    for (const name in cart) {
-      const item = cart[name];
-      msg += `• ${name} x ${item.qty} = ₹${item.price * item.qty}\n`;
+    let msg = "Hello OUDORA Perfumes! I would like to order:\\n\\n", total = 0;
+    for (const [name, item] of Object.entries(cart)) {
+      msg += `• ${name} x ${item.qty} = ₹${item.price * item.qty}\\n`;
       total += item.price * item.qty;
     }
-    msg += `\nTotal Amount: ₹${total}\n\nDelivery Details:\n${addr}`;
+    msg += `\\nTotal Amount: ₹${total}\\n\\nDelivery Details:\\n${addr}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
   }
-
   document.getElementById("q").addEventListener("input", function () {
-    const term = this.value.toLowerCase();
+    const term = this.value.toLowerCase().trim();
     document.querySelectorAll(".item").forEach(card => {
-      card.hidden = !card.getAttribute("data-name").toLowerCase().includes(term);
+      card.hidden = !card.dataset.name.toLowerCase().includes(term);
     });
   });
+  function submitReview() {
+    const product = document.getElementById("rev-product").value;
+    const review = document.getElementById("rev-text").value.trim();
+    if (!review) return alert("Please write your review first.");
+    const message = `Customer review for ${product}: ${review}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    document.getElementById("review-message").textContent = "Your WhatsApp message is ready to send.";
+  }
 </script>
-
 </body>
 </html>
