@@ -3,338 +3,374 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f4eee5">
-<title>OUDORA PERFUMES | Online Store</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e8">
+<title>OUDORA PERFUMES | Where Fragrance Meets Elegance</title>
+<meta name="description" content="Discover premium attars and pocket sprays at OUDORA PERFUMES. Shop your favourite fragrances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f2ed;color:#30271f;font-family:'DM Sans',Arial,sans-serif}
-button,input{font:inherit}
+:root{
+ --bg:#f7f3ec;
+ --cream:#fffdf9;
+ --brown:#493629;
+ --dark:#241b16;
+ --muted:#87796d;
+ --gold:#b18a56;
+ --line:#e9e0d5;
+ --red:#b64b40;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.header{background:#eee5d8;position:sticky;top:0;z-index:10;box-shadow:0 2px 9px #0001}
-.nav{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:22px}
-.logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:3px;white-space:nowrap}
-.logo small{display:block;font:9px 'DM Sans';letter-spacing:5px;text-align:center}
-.search{flex:1;display:flex;background:white;border-radius:5px;overflow:hidden;border:1px solid #ddd2c4}
-.search input{flex:1;min-width:0;border:0;padding:13px;outline:none;font-size:13px}
-.search button{border:0;background:#70543e;color:white;padding:0 17px}
-.navbtn{background:none;border:0;color:#30271f;font-weight:700;font-size:13px;white-space:nowrap}
-.count{background:#70543e;color:white;border-radius:20px;padding:3px 7px;font-size:10px}
-.categories{background:white;display:flex;justify-content:center;gap:0;border-bottom:1px solid #e8dfd4;overflow-x:auto}
-.cat{min-width:110px;padding:15px 17px;text-align:center;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
-.cat span{display:block;font-size:21px;margin-bottom:5px}
-.cat:hover{color:#a27b4d;background:#faf8f5}
-main{max-width:1250px;margin:auto;padding:18px 20px}
-.banner{min-height:270px;border-radius:7px;background:linear-gradient(105deg,#30251e,#80654b);color:white;display:flex;align-items:center;position:relative;overflow:hidden}
-.banner-content{padding:35px;position:relative;z-index:2}
-.banner small{letter-spacing:3px;color:#dfc8aa}
-.banner h1{font:clamp(32px,5vw,53px)/1.15 'Playfair Display',serif;margin:14px 0}
-.banner p{font-size:12px;color:#e7dacc}
-.banner button{border:0;background:#f0e5d5;color:#30251e;padding:12px 22px;margin-top:19px;font-size:10px;font-weight:800;letter-spacing:1px}
-.banner-image{position:absolute;right:5%;height:90%;width:33%;object-fit:contain}
-.toolbar{background:white;margin-top:18px;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.toolbar h2{font:23px 'Playfair Display',serif}
-.toolbar select{padding:9px;border:1px solid #ddd5ca;background:white;font-size:11px}
-.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
-.product{background:white;position:relative;border:1px solid #eee9e1;min-width:0;transition:.2s}
-.product:hover{box-shadow:0 5px 18px #00000012;transform:translateY(-2px)}
-.photo{height:190px;background:#eee8df;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-.heart{position:absolute;right:9px;top:9px;background:white;border:0;border-radius:50%;width:30px;height:30px;font-size:16px}
-.details{padding:12px}
-.details h3{font-size:13px;margin-bottom:7px}
-.desc{font-size:10px;color:#958879;margin-bottom:10px}
-.price{font-weight:800;font-size:15px}
-.old{font-size:10px;color:#aaa;text-decoration:line-through;margin-left:5px}
-.discount{font-size:10px;color:#24834c;margin-left:5px}
-.rating{display:inline-block;background:#27834d;color:white;padding:3px 6px;border-radius:3px;font-size:10px;margin-top:8px}
-.actions{display:flex;gap:6px;margin-top:11px}
-.actions button{flex:1;padding:9px 3px;font-size:10px;font-weight:700;border:0;border-radius:3px}
-.add{background:#eee5d8;color:#30271f}
-.buy{background:#70543e;color:white}
-.empty{background:white;padding:40px;text-align:center;grid-column:1/-1}
-.section-title{font:24px 'Playfair Display',serif;margin:30px 0 14px}
-.about{margin-top:30px;padding:35px 20px;text-align:center;background:#eee5d8}
-.about h2{font:28px 'Playfair Display',serif;margin-bottom:12px}
-.about p{font-size:12px;line-height:2;color:#6e5b49}
-.review-box{background:white;padding:20px;margin-top:15px}
-.review-box input,.review-box textarea,.review-box select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd}
-.review-box button{width:100%;padding:12px;background:#70543e;color:white;border:0}
-.review{padding:12px;border-bottom:1px solid #eee;font-size:12px}
-footer{background:#30271f;color:#eee5d8;padding:30px;text-align:center;font-size:11px;line-height:2}
-footer h2{font:25px 'Playfair Display',serif;letter-spacing:4px}
-.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:19}
-.overlay.show{display:block}
-.drawer{position:fixed;z-index:20;right:-430px;top:0;height:100%;width:min(400px,100%);background:white;padding:20px;overflow:auto;transition:.25s}
-.drawer.show{right:0}
-.drawer-head{display:flex;justify-content:space-between;margin-bottom:20px}
-.drawer-head button{background:none;border:0;font-size:25px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee;gap:10px;font-size:12px}
-.cart-item button{border:0;background:#eee;padding:6px 10px}
-.total{font-weight:800;margin-top:20px;font-size:18px}
-.checkout{width:100%;padding:15px;background:#238b4c;color:white;border:0;margin-top:15px;font-weight:bold}
-.modal{display:none;position:fixed;z-index:30;inset:0;background:#0009;align-items:center;justify-content:center;padding:15px}
-.modal.show{display:flex}
-.modal-box{background:white;max-width:480px;width:100%;padding:20px;max-height:90vh;overflow:auto}
-.modal-box img{width:100%;height:220px;object-fit:contain;background:#eee8df}
-.modal-box h2{font:25px 'Playfair Display',serif;margin:15px 0}
-.modal-box p{font-size:13px;line-height:1.7}
-.modal-box button{padding:12px;border:0;background:#70543e;color:white;margin-top:15px}
-@media(max-width:750px){
-.nav{padding:10px;gap:10px;flex-wrap:wrap}
-.logo{font-size:21px}
-.search{order:3;flex-basis:100%}
-.navbtn{font-size:11px}
-.categories{justify-content:flex-start}
-.cat{min-width:95px;padding:12px}
-main{padding:12px}
-.banner{min-height:225px}
-.banner-content{padding:22px}
-.banner h1{font-size:32px}
-.banner-image{right:0;width:38%;opacity:.55}
-.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.photo{height:160px}
-.toolbar h2{font-size:19px}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--brown);color:#fff;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.5px}
+header{background:var(--cream);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.head{max-width:1250px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:3px;color:var(--brown)}
+.brand small{display:block;font-family:'DM Sans';font-size:9px;letter-spacing:3px;text-align:center;color:var(--muted);margin-top:2px}
+.head-actions{display:flex;gap:9px;align-items:center}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:50px;padding:10px 13px;color:var(--brown);font-size:12px}
+.search-wrap{max-width:1250px;margin:auto;padding:0 20px 13px}
+.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 15px;background:#faf8f4;outline:none}
+.hero{max-width:1250px;margin:22px auto;padding:0 20px}
+.hero-inner{min-height:340px;border-radius:15px;background:linear-gradient(100deg,rgba(35,25,18,.9),rgba(35,25,18,.2)),url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1400') center/cover;display:flex;align-items:center;padding:45px;color:white;overflow:hidden}
+.hero-copy{max-width:520px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e3c59c}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,60px);line-height:1.08;margin:13px 0}
+.hero p{color:#eee4d9;line-height:1.7;font-size:14px}
+.primary{border:0;background:var(--gold);color:white;padding:13px 22px;border-radius:5px;font-weight:700;margin-top:12px}
+.primary:hover{background:#987344}
+.features{max-width:1250px;margin:0 auto 22px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:var(--cream);border:1px solid var(--line);padding:17px;border-radius:8px;text-align:center;font-size:12px;color:var(--brown)}
+.feature strong{display:block;margin-bottom:5px;font-size:13px}
+.section{max-width:1250px;margin:38px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
+.section h2{font-family:'Playfair Display',serif;font-size:29px;color:var(--brown);margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}
+.filter{white-space:nowrap;border:1px solid var(--line);background:var(--cream);padding:9px 15px;border-radius:30px;color:var(--brown);font-size:12px}
+.filter.active{background:var(--brown);color:white;border-color:var(--brown)}
+.sort{border:1px solid var(--line);background:white;padding:9px;border-radius:6px;color:var(--brown);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{background:var(--cream);border:1px solid var(--line);border-radius:9px;overflow:hidden;position:relative;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 9px 25px #49362912}
+.photo{height:215px;background:#eee7dc;position:relative;overflow:hidden;cursor:pointer}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+.product:hover .photo img{transform:scale(1.04)}
+.discount{position:absolute;top:10px;left:10px;background:var(--red);color:white;padding:5px 8px;border-radius:3px;font-size:10px;font-weight:700}
+.heart{position:absolute;right:10px;top:10px;border:0;background:#fff;color:#8a6257;border-radius:50%;width:32px;height:32px;font-size:18px}
+.pinfo{padding:13px}
+.category{font-size:10px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+.pname{font-family:'Playfair Display',serif;font-size:17px;margin:6px 0;color:var(--brown)}
+.price{font-size:16px;font-weight:800;color:var(--dark)}
+.old{font-size:11px;text-decoration:line-through;color:#999;margin-left:6px;font-weight:400}
+.pdesc{font-size:11px;color:var(--muted);margin:7px 0 12px;min-height:28px}
+.add{width:100%;border:1px solid var(--brown);background:var(--brown);color:white;padding:10px;border-radius:5px;font-size:11px;font-weight:700}
+.add:hover{background:var(--gold);border-color:var(--gold)}
+.empty{text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+.banner{max-width:1210px;margin:40px auto;padding:0 20px}
+.banner-inner{background:#e9dfd1;border-radius:12px;padding:30px;text-align:center;color:var(--brown)}
+.banner h2{font-family:'Playfair Display';font-size:30px;margin:0 0 8px}
+.banner p{font-size:13px}
+.review-area{background:var(--cream);border:1px solid var(--line);padding:22px;border-radius:10px}
+.review-form{display:grid;gap:10px;max-width:600px}
+.review-form input,.review-form textarea,.review-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.review-form textarea{min-height:90px;resize:vertical}
+.review-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.review{background:#f8f4ed;border-radius:7px;padding:14px;font-size:12px}
+.stars{color:#bd914d;letter-spacing:2px}
+footer{background:var(--brown);color:#f8eee3;margin-top:45px;padding:35px 20px}
+.foot{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot h3{font-family:'Playfair Display';letter-spacing:2px}
+.foot p{font-size:12px;color:#ded0c1;line-height:1.8}
+.copyright{text-align:center;border-top:1px solid #ffffff25;margin-top:25px;padding-top:17px;font-size:10px;color:#d9c9b8}
+.modal-bg{position:fixed;inset:0;background:#0009;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:var(--cream);width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:12px;padding:20px;position:relative}
+.close{position:absolute;right:14px;top:12px;border:0;background:#eee5da;border-radius:50%;width:32px;height:32px}
+.modal-product{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.modal-product img{width:100%;height:260px;object-fit:cover;border-radius:8px}
+.modal-product h2{font-family:'Playfair Display';color:var(--brown)}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.qty button{border:1px solid var(--line);background:white;padding:4px 9px;border-radius:4px}
+.cart-total{font-size:19px;font-weight:800;text-align:right;padding:15px 0}
+.whatsapp{background:#258b55;color:white;border:0;border-radius:5px;padding:13px;width:100%;font-weight:700}
+.bottomnav{display:none}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:190px}}
+@media(max-width:600px){
+ .head{padding:12px}.brand{font-size:22px}.iconbtn{padding:9px 11px}
+ .hero{padding:0 12px;margin-top:14px}.hero-inner{min-height:290px;padding:25px;background-position:center}
+ .features{padding:0 12px;gap:7px}.feature{padding:12px 5px;font-size:10px}
+ .section{padding:0 12px;margin:30px auto}.section h2{font-size:25px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .photo{height:165px}.pinfo{padding:10px}.pname{font-size:15px}.price{font-size:14px}
+ .pdesc{font-size:10px;min-height:25px}.add{padding:9px}
+ .review-list{grid-template-columns:1fr}
+ .modal-product{grid-template-columns:1fr}.modal-product img{height:210px}
+ .bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:25;justify-content:space-around;padding:10px 3px}
+ .bottomnav button{border:0;background:none;color:var(--brown);font-size:11px}
+ body{padding-bottom:48px}
 }
 </style>
 </head>
 <body>
 
-<div class="header">
-<div class="nav">
-<div class="logo">OUDORA<small>PERFUMES</small></div>
-<div class="search">
-<input id="search" placeholder="Search for perfumes, attars..." oninput="render()">
-<button onclick="render()">⌕</button>
-</div>
-<button class="navbtn" onclick="showWishlist()">♡ Wishlist</button>
-<button class="navbtn" onclick="openCart()">🛒 Cart <span class="count" id="count">0</span></button>
-</div>
-</div>
+<div class="topbar">WELCOME TO OUDORA PERFUMES · WHERE FRAGRANCE MEETS ELEGANCE</div>
 
-<div class="categories">
-<div class="cat" onclick="filter('All')"><span>✦</span>All Products</div>
-<div class="cat" onclick="filter('Attar')"><span>🌿</span>Attars</div>
-<div class="cat" onclick="filter('Pocket Spray')"><span>✨</span>Pocket Spray</div>
-<div class="cat" onclick="filter('Offers')"><span>🏷️</span>Offers</div>
+<header>
+ <div class="head">
+  <a class="brand" href="#">OUDORA<small>PERFUMES</small></a>
+  <div class="head-actions">
+   <button class="iconbtn" onclick="openWishlist()">♡ <span id="wishCount">0</span></button>
+   <button class="iconbtn" onclick="openCart()">🛍 Cart <span id="cartCount">0</span></button>
+  </div>
+ </div>
+ <div class="search-wrap">
+  <input class="search" id="searchInput" type="search" placeholder="Search your favourite fragrance..." oninput="renderProducts()">
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="hero-copy">
+   <div class="eyebrow">THE ART OF FRAGRANCE</div>
+   <h1>Find Your Signature Scent.</h1>
+   <p>Discover fragrances that express your personality. Explore our exclusive collection of premium attars and pocket sprays.</p>
+   <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+  </div>
+ </div>
+</section>
+
+<div class="features">
+ <div class="feature"><strong>✦ Premium Collection</strong>Carefully selected fragrances</div>
+ <div class="feature"><strong>♡ Made for You</strong>Find your signature scent</div>
+ <div class="feature"><strong>➤ Easy Ordering</strong>Order directly on WhatsApp</div>
 </div>
 
 <main>
-<section class="banner">
-<div class="banner-content">
-<small>THE ART OF FRAGRANCE</small>
-<h1>Find Your<br>Signature Scent.</h1>
-<p>Premium perfumes and beautiful attars.</p>
-<button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP COLLECTION →</button>
-</div>
-<img class="banner-image" src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700" alt="Luxury perfume">
+<section class="section" id="shop">
+ <div class="section-head">
+  <div><h2>Our Collection</h2><div class="sub">Explore fragrances made to leave an impression.</div></div>
+  <select class="sort" id="sortSelect" onchange="renderProducts()">
+   <option value="default">Sort: Featured</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+   <option value="az">Name: A to Z</option>
+  </select>
+ </div>
+ <div class="filters">
+  <button class="filter active" onclick="setCategory('All',this)">All Products</button>
+  <button class="filter" onclick="setCategory('Attar',this)">Attars</button>
+  <button class="filter" onclick="setCategory('Pocket Spray',this)">Pocket Sprays</button>
+ </div>
+ <div class="grid" id="productGrid"></div>
 </section>
 
-<div class="toolbar" id="shop">
-<h2 id="heading">Explore Collection</h2>
-<select id="sort" onchange="render()">
-<option value="default">Sort: Featured</option>
-<option value="low">Price: Low to High</option>
-<option value="high">Price: High to Low</option>
-</select>
+<div class="banner">
+ <div class="banner-inner">
+  <div class="eyebrow">A LITTLE LUXURY, EVERY DAY</div>
+  <h2>Where Fragrance Meets Elegance.</h2>
+  <p>Make every moment memorable with OUDORA PERFUMES.</p>
+ </div>
 </div>
 
-<div class="products" id="products"></div>
-
-<section class="about">
-<h2>OUDORA PERFUMES</h2>
-<p>Where Fragrance Meets Elegance.<br>
-Premium perfumes and beautiful attars.<br>
-Discover your personality through fragrance.</p>
+<section class="section" id="reviews">
+ <div class="section-head"><div><h2>Customer Reviews</h2><div class="sub">Share your experience with OUDORA.</div></div></div>
+ <div class="review-area">
+  <form class="review-form" id="reviewForm">
+   <input id="reviewName" placeholder="Your name" required maxlength="50">
+   <select id="reviewRating" required>
+    <option value="5">★★★★★ - Excellent</option>
+    <option value="4">★★★★☆ - Very Good</option>
+    <option value="3">★★★☆☆ - Good</option>
+    <option value="2">★★☆☆☆ - Fair</option>
+    <option value="1">★☆☆☆☆ - Poor</option>
+   </select>
+   <textarea id="reviewText" placeholder="Write your review..." required maxlength="500"></textarea>
+   <button class="primary" type="submit">SUBMIT REVIEW</button>
+  </form>
+  <div class="review-list" id="reviewList"></div>
+  <p class="sub">Note: Reviews entered here are saved only in this browser on this device.</p>
+ </div>
 </section>
-
-<h2 class="section-title">Customer Reviews</h2>
-<div class="review-box">
-<form id="reviewForm">
-<input id="reviewName" placeholder="Your Name" required>
-<select id="rating">
-<option value="5">★★★★★ Excellent</option>
-<option value="4">★★★★ Very Good</option>
-<option value="3">★★★ Good</option>
-<option value="2">★★ Average</option>
-<option value="1">★ Poor</option>
-</select>
-<textarea id="reviewText" rows="3" placeholder="Your experience..." required></textarea>
-<button>SUBMIT REVIEW</button>
-</form>
-<div id="reviews"></div>
-</div>
 </main>
 
 <footer>
-<h2>OUDORA PERFUMES</h2>
-Where Fragrance Meets Elegance.<br>
-WhatsApp: +91 8281900205<br>
-© 2027 OUDORA PERFUMES
+ <div class="foot">
+  <div><h3>OUDORA PERFUMES</h3><p>Where Fragrance Meets Elegance.<br>Premium perfumes and beautiful attars.</p></div>
+  <div><h3>Quick Links</h3><p><a href="#shop">Shop Collection</a><br><a href="#reviews">Customer Reviews</a></p></div>
+  <div><h3>Contact Us</h3><p>For orders and enquiries,<br>contact us through WhatsApp.</p></div>
+ </div>
+ <div class="copyright">© 2027 OUDORA PERFUMES. All Rights Reserved.</div>
 </footer>
 
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<div class="drawer" id="drawer">
-<div class="drawer-head"><h2>Your Cart</h2><button onclick="closeCart()">×</button></div>
-<div id="cartItems"></div>
-<div class="total" id="total">Total: ₹0</div>
-<button class="checkout" onclick="checkout()">ORDER ON WHATSAPP</button>
+<div class="bottomnav">
+ <button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂<br>Home</button>
+ <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">▦<br>Shop</button>
+ <button onclick="openWishlist()">♡<br>Wishlist</button>
+ <button onclick="openCart()">🛍<br>Cart</button>
 </div>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-<div class="modal-box" id="modalContent"></div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">✕</button>
+  <div id="modalContent"></div>
+ </div>
 </div>
 
 <script>
-const WHATSAPP="918281900205";
+const WHATSAPP_NUMBER = "918281900205";
 
-const products=[
-{id:1,name:"Musk Rijali",category:"Attar",price:150,old:200,description:"Premium fragrance with a beautiful character.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
-{id:2,name:"White Oud",category:"Attar",price:150,old:0,description:"Elegant oud fragrance.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
-{id:3,name:"White Musk",category:"Attar",price:0,old:0,description:"Soft and refreshing fragrance.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
-{id:4,name:"Aseel",category:"Attar",price:0,old:0,description:"Beautiful signature scent.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
-{id:5,name:"Rasheeqa",category:"Attar",price:0,old:0,description:"Luxury fragrance.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
-{id:6,name:"Ice Berg",category:"Attar",price:0,old:0,description:"Fresh fragrance.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
-{id:7,name:"Sabaya",category:"Attar",price:0,old:0,description:"Premium fragrance.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
-{id:8,name:"Pocket Spray",category:"Pocket Spray",price:0,old:0,description:"Your fragrance on the go.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"}
+const products = [
+ {id:1,name:"Musk Rijali",category:"Attar",price:150,old:200,desc:"A beautiful and elegant fragrance.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
+ {id:2,name:"White Oud",category:"Attar",price:150,old:0,desc:"A rich oud-inspired fragrance.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
+ {id:3,name:"White Musk",category:"Attar",price:0,old:0,desc:"A soft and refreshing fragrance.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+ {id:4,name:"Aseel",category:"Attar",price:0,old:0,desc:"A distinctive fragrance for every occasion.",image:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"},
+ {id:5,name:"Rasheeqa",category:"Attar",price:0,old:0,desc:"An elegant fragrance collection.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
+ {id:6,name:"Ice Berg",category:"Attar",price:0,old:0,desc:"A fresh and cool fragrance.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
+ {id:7,name:"Sabaya",category:"Attar",price:0,old:0,desc:"A charming everyday fragrance.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+ {id:8,name:"Zayraq",category:"Pocket Spray",price:99,old:150,desc:"Pocket-sized fragrance for everyday use.",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+ {id:9,name:"Noir Bloom",category:"Pocket Spray",price:99,old:150,desc:"A stylish fragrance for your day.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"},
+ {id:10,name:"Ocian Noir",category:"Pocket Spray",price:99,old:150,desc:"A memorable fragrance wherever you go.",image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=600"},
+ {id:11,name:"Golden Zest",category:"Pocket Spray",price:99,old:150,desc:"A bright and uplifting fragrance.",image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"},
+ {id:12,name:"Aqua Breeze",category:"Pocket Spray",price:99,old:150,desc:"A refreshing fragrance for every day.",image:"https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600"},
+ {id:13,name:"Blush Bloom",category:"Pocket Spray",price:99,old:150,desc:"A lovely fragrance with a soft character.",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+ {id:14,name:"Aqua Aura",category:"Pocket Spray",price:99,old:150,desc:"Fresh fragrance in a convenient pocket spray.",image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600"}
 ];
 
 let category="All";
 let cart=JSON.parse(localStorage.getItem("oudoraCart")||"[]");
 let wishlist=JSON.parse(localStorage.getItem("oudoraWishlist")||"[]");
 
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>
-(category==="All"||category==="Offers"&&p.old>p.price&&p.price>0||p.category===category)&&
-(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))
-);
-let sort=document.getElementById("sort").value;
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-document.getElementById("heading").textContent=category==="All"?"Explore Collection":category;
-let box=document.getElementById("products");
-box.innerHTML="";
-if(!list.length){box.innerHTML='<div class="empty">No products found.</div>';return;}
-list.forEach(p=>{
-box.innerHTML+=`
-<div class="product">
-<div class="photo">
-<img src="${p.image}" alt="${p.name}" loading="lazy">
-<button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
-</div>
-<div class="details">
-<h3>${p.name}</h3>
-<div class="desc">${p.description}</div>
-<div class="price">${p.price?"₹"+p.price:"Contact for price"}
-${p.old>p.price&&p.price?'<span class="old">₹'+p.old+'</span>':''}
-${p.old>p.price&&p.price?'<span class="discount">Offer</span>':''}</div>
-<div class="rating">★ 4.5</div>
-<div class="actions">
-<button class="add" onclick="add(${p.id})">ADD TO CART</button>
-<button class="buy" onclick="details(${p.id})">VIEW</button>
-</div>
-</div>
-</div>`;
-});
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function save(){
+ localStorage.setItem("oudoraCart",JSON.stringify(cart));
+ localStorage.setItem("oudoraWishlist",JSON.stringify(wishlist));
+ updateCounts();
 }
-
-function filter(c){category=c;render();document.getElementById("shop").scrollIntoView({behavior:"smooth"});}
+function updateCounts(){
+ document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);
+ document.getElementById("wishCount").textContent=wishlist.length;
+}
+function setCategory(value,btn){
+ category=value;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+}
+function renderProducts(){
+ const search=document.getElementById("searchInput").value.toLowerCase();
+ let list=products.filter(p=>(category==="All"||p.category===category)&&p.name.toLowerCase().includes(search));
+ const sort=document.getElementById("sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
+ const grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">No products found.</div>';return}
+ grid.innerHTML=list.map(p=>{
+ const discount=p.old>p.price&&p.price>0?Math.round((p.old-p.price)/p.old*100):0;
+ return `<article class="product">
+ <div class="photo" onclick="showProduct(${p.id})">
+ <img src="${p.image}" alt="${p.name}" loading="lazy">
+ ${discount?`<span class="discount">${discount}% OFF</span>`:""}
+ </div>
+ <button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
+ <div class="pinfo">
+ <div class="category">${p.category}</div>
+ <div class="pname">${p.name}</div>
+ <div class="price">${p.price?money(p.price):"Price on request"} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</div>
+ <div class="pdesc">${p.desc}</div>
+ <button class="add" onclick="addCart(${p.id})">ADD TO CART</button>
+ </div></article>`;
+ }).join("");
+}
 function toggleWish(id){
-if(wishlist.includes(id))wishlist=wishlist.filter(x=>x!==id);
-else wishlist.push(id);
-localStorage.setItem("oudoraWishlist",JSON.stringify(wishlist));
-render();
+ wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+ save();renderProducts();
 }
-function showWishlist(){
-category="All";
-document.getElementById("search").value="";
-let list=products.filter(p=>wishlist.includes(p.id));
-let box=document.getElementById("products");
-document.getElementById("heading").textContent="My Wishlist";
-box.innerHTML=list.length?list.map(p=>`
-<div class="product"><div class="photo"><img src="${p.image}"></div>
-<div class="details"><h3>${p.name}</h3><div class="price">${p.price?"₹"+p.price:"Contact for price"}</div><button class="add" onclick="add(${p.id})">ADD TO CART</button></div></div>`).join(""):'<div class="empty">Your wishlist is empty.</div>';
-document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+function addCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found)found.qty++;
+ else cart.push({id,qty:1});
+ save();
+ alert("Added to your cart!");
 }
-function details(id){
-let p=products.find(x=>x.id===id);
-document.getElementById("modalContent").innerHTML=`
-<img src="${p.image}" alt="${p.name}">
-<h2>${p.name}</h2>
-<p>${p.description}</p>
-<h3 style="margin-top:15px">${p.price?"₹"+p.price:"Contact for price"}</h3>
-<button onclick="add(${p.id});closeModal()">ADD TO CART</button>
-<button onclick="closeModal()" style="background:#eee;color:#333">CLOSE</button>`;
-document.getElementById("modal").classList.add("show");
+function showProduct(id){
+ const p=products.find(x=>x.id===id);
+ document.getElementById("modalContent").innerHTML=`
+ <div class="modal-product">
+ <img src="${p.image}" alt="${p.name}">
+ <div><div class="category">${p.category}</div><h2>${p.name}</h2>
+ <p>${p.desc}</p><h3>${p.price?money(p.price):"Price on request"} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</h3>
+ <button class="primary" onclick="addCart(${p.id});closeModal()">ADD TO CART</button>
+ </div></div>`;
+ openModal();
 }
-function closeModal(){document.getElementById("modal").classList.remove("show");}
-function save(){localStorage.setItem("oudoraCart",JSON.stringify(cart));update();}
-function add(id){
-let p=products.find(x=>x.id===id);
-if(!p.price){alert("Please contact us for the price.");return;}
-let item=cart.find(x=>x.id===id);
-if(item)item.qty++;
-else cart.push({id,qty:1});
-save();alert(p.name+" added to cart!");
-}
-function update(){
-document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
-let box=document.getElementById("cartItems"),total=0;
-box.innerHTML="";
-if(!cart.length)box.innerHTML="<p>Your cart is empty.</p>";
-cart.forEach(item=>{
-let p=products.find(x=>x.id===item.id);if(!p)return;
-total+=p.price*item.qty;
-box.innerHTML+=`<div class="cart-item">
-<div><b>${p.name}</b><br>₹${p.price} × ${item.qty}</div>
-<div><button onclick="change(${p.id},-1)">−</button>
-<button onclick="change(${p.id},1)">+</button>
-<button onclick="removeItem(${p.id})">×</button></div></div>`;
-});
-document.getElementById("total").textContent="Total: ₹"+total;
-}
-function change(id,n){
-let i=cart.find(x=>x.id===id);if(!i)return;
-i.qty+=n;if(i.qty<=0)return removeItem(id);save();
-}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);save();}
+function openModal(){document.getElementById("modalBg").classList.add("show")}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
 function openCart(){
-document.getElementById("drawer").classList.add("show");
-document.getElementById("overlay").classList.add("show");
+ let html="<h2>Your Shopping Cart</h2>";
+ if(!cart.length)html+="<p>Your cart is empty.</p>";
+ else{
+ html+=cart.map(item=>{
+ const p=products.find(x=>x.id===item.id);
+ return `<div class="cart-item"><div><strong>${p.name}</strong><br>${p.price?money(p.price):"Price on request"}</div>
+ <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button> ${item.qty} <button onclick="changeQty(${p.id},1)">+</button></div>
+ <strong>${p.price?money(p.price*item.qty):"Ask"}</strong></div>`;
+ }).join("");
+ const total=cart.reduce((sum,item)=>sum+(products.find(p=>p.id===item.id).price*item.qty),0);
+ html+=`<div class="cart-total">Total: ${money(total)}</div><button class="whatsapp" onclick="checkout()">ORDER ON WHATSAPP</button>`;
+ }
+ document.getElementById("modalContent").innerHTML=html;
+ openModal();
 }
-function closeCart(){
-document.getElementById("drawer").classList.remove("show");
-document.getElementById("overlay").classList.remove("show");
+function changeQty(id,change){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ save();openCart();
 }
 function checkout(){
-if(!cart.length){alert("Your cart is empty");return;}
-let msg="Hello OUDORA PERFUMES! I want to order:\n\n",sum=0;
-cart.forEach(i=>{
-let p=products.find(x=>x.id===i.id);if(!p)return;
-msg+=p.name+" x "+i.qty+" = Rs."+(p.price*i.qty)+"\n";
-sum+=p.price*i.qty;
-});
-msg+="\nTotal: Rs."+sum+"\nPlease confirm my order.";
-window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+ if(!cart.length)return;
+ let message="Hello OUDORA PERFUMES! I would like to place an order:%0A%0A";
+ cart.forEach(item=>{
+ const p=products.find(x=>x.id===item.id);
+ message+=`• ${p.name} x ${item.qty} - ${p.price?money(p.price*item.qty):"Price on request"}%0A`;
+ });
+ const total=cart.reduce((sum,item)=>sum+(products.find(p=>p.id===item.id).price*item.qty),0);
+ message+=`%0ATotal: ${money(total)}%0APlease confirm my order.`;
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank");
 }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function showReviews(){
-let r=JSON.parse(localStorage.getItem("oudoraReviews")||"[]");
-document.getElementById("reviews").innerHTML=r.map(x=>
-`<div class="review"><b>${safe(x.name)}</b> <span style="color:#b28b4e">${"★".repeat(x.rating)}</span><p>${safe(x.text)}</p></div>`
-).join("");
+function openWishlist(){
+ const items=products.filter(p=>wishlist.includes(p.id));
+ document.getElementById("modalContent").innerHTML="<h2>My Wishlist</h2>"+(items.length?items.map(p=>`<div class="cart-item"><strong>${p.name}</strong><span>${p.price?money(p.price):"Price on request"}</span><button class="primary" onclick="addCart(${p.id})">Add</button></div>`).join(""):"<p>Your wishlist is empty.</p>");
+ openModal();
 }
-document.getElementById("reviewForm").addEventListener("submit",e=>{
-e.preventDefault();
-let r=JSON.parse(localStorage.getItem("oudoraReviews")||"[]");
-r.unshift({name:document.getElementById("reviewName").value.trim(),rating:+document.getElementById("rating").value,text:document.getElementById("reviewText").value.trim()});
-localStorage.setItem("oudoraReviews",JSON.stringify(r));
-e.target.reset();showReviews();alert("Thank you for your review!");
+function loadReviews(){
+ const reviews=JSON.parse(localStorage.getItem("oudoraReviews")||"[]");
+ document.getElementById("reviewList").innerHTML=reviews.map(r=>`<div class="review"><strong>${escapeHTML(r.name)}</strong><div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><p>${escapeHTML(r.text)}</p></div>`).join("");
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.getElementById("reviewForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const reviews=JSON.parse(localStorage.getItem("oudoraReviews")||"[]");
+ reviews.unshift({
+ name:document.getElementById("reviewName").value.trim(),
+ rating:Number(document.getElementById("reviewRating").value),
+ text:document.getElementById("reviewText").value.trim()
+ });
+ localStorage.setItem("oudoraReviews",JSON.stringify(reviews.slice(0,30)));
+ this.reset();loadReviews();alert("Thank you for your review!");
 });
-render();update();showReviews();
+updateCounts();
+renderProducts();
+loadReviews();
 </script>
 </body>
 </html>
